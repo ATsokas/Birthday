@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little surprise ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  background:#11110f;
+  color:#f5f0e8;
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+
+.page {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px 20px;
+}
+
+.container {
+  width:100%;
+  max-width:850px;
+  text-align:center;
+}
+
+.small-label {
+  color:#b49a7a;
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:11px;
+  margin-bottom:25px;
+}
+
+h1 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(36px,7vw,70px);
+  line-height:1.15;
+  margin-bottom:20px;
+}
+
+.subtitle {
+  color:#aaa39a;
+  font-weight:300;
+  line-height:1.8;
+  margin-bottom:40px;
+}
+
+.countdown {
+  display:flex;
+  justify-content:center;
+  gap:clamp(12px,4vw,35px);
+  margin:40px 0;
+}
+
+.time-unit { min-width:60px; }
+
+.time-unit span {
+  display:block;
+  font-size:clamp(35px,7vw,65px);
+  font-weight:300;
+  letter-spacing:2px;
+}
+
+.time-unit small {
+  display:block;
+  color:#9b9287;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
+  margin-top:10px;
+}
+
+button {
+  border:1px solid #b49a7a;
+  background:#b49a7a;
+  color:#11110f;
+  padding:15px 30px;
+  cursor:pointer;
+  font-family:inherit;
+  letter-spacing:1px;
+  transition:0.3s;
+}
+
+button:hover {
+  background:transparent;
+  color:#b49a7a;
+}
+
+.hidden { display:none !important; }
+
+.divider {
+  width:50px;
+  height:1px;
+  background:#55493c;
+  margin:35px auto;
+}
+
+input {
+  background:#1c1b19;
+  color:white;
+  border:1px solid #393632;
+  padding:14px;
+  font-family:inherit;
+  margin:8px;
+  color-scheme:dark;
+}
+
+.date-area {
+  margin:30px 0;
+}
+
+.date-area label {
+  display:block;
+  color:#b49a7a;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin:20px 0 5px;
+}
+
+.destinations {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  margin:35px 0;
+}
+
+.destination {
+  border:1px solid #393632;
+  cursor:pointer;
+  transition:0.3s;
+  text-align:left;
+  background:#191816;
+}
+
+.destination:hover {
+  transform:translateY(-4px);
+  border-color:#b49a7a;
+}
+
+.destination.selected {
+  border:2px solid #b49a7a;
+}
+
+.destination img {
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  display:block;
+}
+
+.destination-info {
+  padding:20px;
+}
+
+.destination h3 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:25px;
+  margin-bottom:8px;
+}
+
+.destination p {
+  color:#aaa39a;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.message {
+  color:#b49a7a;
+  margin:20px 0;
+  line-height:1.7;
+}
+
+.footer {
+  margin-top:50px;
+  color:#655e55;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+@media(max-width:600px) {
+  .destinations { grid-template-columns:1fr; }
+  .destination img { height:220px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COUNTDOWN -->
+<section class="page" id="countdownPage">
+  <div class="container">
+    <div class="small-label">A little surprise for you</div>
+
+    <h1>Something special<br>is waiting...</h1>
+
+    <p class="subtitle">
+      I have something for you.<br>
+      But you'll have to wait just a little.
+    </p>
+
+    <div class="countdown" id="timer">
+      <div class="time-unit">
+        <span id="days">00</span>
+        <small>Days</small>
+      </div>
+      <div class="time-unit">
+        <span id="hours">00</span>
+        <small>Hours</small>
+      </div>
+      <div class="time-unit">
+        <span id="minutes">00</span>
+        <small>Minutes</small>
+      </div>
+      <div class="time-unit">
+        <span id="seconds">00</span>
+        <small>Seconds</small>
+      </div>
+    </div>
+
+    <button id="unlockBtn" class="hidden" onclick="unlockGift()">
+      OPEN YOUR GIFT ✨
+    </button>
+
+    <div class="divider"></div>
+
+    <div class="footer">MADE WITH LOVE</div>
+  </div>
+</section>
+
+<!-- GIFT REVEAL -->
+<section class="page hidden" id="giftPage">
+  <div class="container">
+    <div class="small-label">Surprise unlocked ✨</div>
+
+    <h1>It's not just<br>a gift...</h1>
+
+    <p class="subtitle">
+      It's a little adventure.<br>
+      Somewhere new, together. ❤️
+    </p>
+
+    <div class="divider"></div>
+
+    <h1 style="font-size:clamp(30px,5vw,50px)">
+      Let's plan our getaway.
+    </h1>
+
+    <p class="subtitle">First, choose when we go.</p>
+
+    <div class="date-area">
+      <label>Departure</label>
+      <input type="date" id="departure">
+
+      <label>Return</label>
+      <input type="date" id="returnDate">
+    </div>
+
+    <button onclick="showDestinations()">
+      NEXT ✨
+    </button>
+  </div>
+</section>
+
+<!-- DESTINATION CHOICE -->
+<section class="page hidden" id="destinationPage">
+  <div class="container">
+    <div class="small-label">The next chapter</div>
+
+    <h1>Where shall<br>we go?</h1>
+
+    <p class="subtitle">
+      You choose the destination.<br>
+      I'll take care of the rest. ❤️
+    </p>
+
+    <div class="destinations">
+
+      <div class="destination" onclick="chooseDestination(this,'Paris')">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80">
+        <div class="destination-info">
+          <h3>Paris 🇫🇷</h3>
+          <p>Late night walks, coffee &amp; the city of love.</p>
+        </div>
+      </div>
+
+      <div class="destination" onclick="chooseDestination(this,'Rome')">
+        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=900&q=80">
+        <div class="destination-info">
+          <h3>Rome 🇮🇹</h3>
+          <p>Italian food, beautiful streets &amp; la dolce vita.</p>
+        </div>
+      </div>
+
+      <div class="destination" onclick="chooseDestination(this,'Swiss Alps')">
+        <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=80">
+        <div class="destination-info">
+          <h3>Swiss Alps 🇨🇭</h3>
+          <p>Mountains, cozy moments &amp; unforgettable views.</p>
+        </div>
+      </div>
+
+      <div class="destination" onclick="chooseDestination(this,'Barcelona')">
+        <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=900&q=80">
+        <div class="destination-info">
+          <h3>Barcelona 🇪🇸</h3>
+          <p>Sunshine, sea, tapas &amp; endless exploring.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <p id="selectionMessage" class="message"></p>
+
+    <button onclick="confirmChoice()">
+      THIS IS OUR TRIP ❤️
+    </button>
+  </div>
+</section>
+
+<!-- FINAL SCREEN -->
+<section class="page hidden" id="finalPage">
+  <div class="container">
+    <div class="small-label">And so it begins...</div>
+
+    <h1>It's a date. ❤️</h1>
+
+    <p class="subtitle" id="finalMessage"></p>
+
+    <div class="divider"></div>
+
+    <h1 style="font-size:35px">I can't wait.</h1>
+
+    <div class="footer">THE BEST THINGS ARE BETTER TOGETHER</div>
+  </div>
+</section>
+
+<script>
+
+/* ==========================================
+   CHANGE YOUR COUNTDOWN DATE HERE
+   ========================================== */
+
+const birthdayDate = new Date("2026-12-25T00:00:00");
+
+/* ========================================== */
+
+let chosenDestination = "";
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = birthdayDate - now;
+
+  if (diff <= 0) {
+    document.getElementById("timer").classList.add("hidden");
+    document.getElementById("unlockBtn").classList.remove("hidden");
+    return;
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+function unlockGift() {
+  document.getElementById("countdownPage").classList.add("hidden");
+  document.getElementById("giftPage").classList.remove("hidden");
+}
+
+function showDestinations() {
+  const dep = document.getElementById("departure").value;
+  const ret = document.getElementById("returnDate").value;
+
+  if (!dep || !ret) {
+    alert("Choose both dates first ❤️");
+    return;
+  }
+
+  if (ret <= dep) {
+    alert("The return date must be after the departure date ❤️");
+    return;
+  }
+
+  document.getElementById("giftPage").classList.add("hidden");
+  document.getElementById("destinationPage").classList.remove("hidden");
+}
+
+function chooseDestination(element, name) {
+  document.querySelectorAll(".destination").forEach(card => {
+    card.classList.remove("selected");
+  });
+
+  element.classList.add("selected");
+  chosenDestination = name;
+
+  document.getElementById("selectionMessage").textContent =
+    "You chose " + name + " ❤️";
+}
+
+function confirmChoice() {
+  if (!chosenDestination) {
+    alert("Choose our destination first ❤️");
+    return;
+  }
+
+  const dep = document.getElementById("departure").value;
+  const ret = document.getElementById("returnDate").value;
+
+  const formatDate = date => {
+    return new Date(date + "T12:00:00").toLocaleDateString("en-GB", {
+      day:"numeric",
+      month:"long",
+      year:"numeric"
+    });
+  };
+
+  document.getElementById("finalMessage").textContent =
+    "We're going to " + chosenDestination +
+    " from " + formatDate(dep) +
+    " until " + formatDate(ret) +
+    ". Get ready for our little adventure.";
+
+  document.getElementById("destinationPage").classList.add("hidden");
+  document.getElementById("finalPage").classList.remove("hidden");
+}
+
+</script>
+</body>
+
+</html>
